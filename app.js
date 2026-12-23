@@ -3,7 +3,6 @@
   URL and public anon key. Never put a service_role key in browser code.
 */
 const SUPABASE_URL = "https://qavscjxphfsmzngehtxy.supabase.co"
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_Pns4_fVr4_4RoIH_gH01vw_bmqORXtu";
 const SUPABASE_ANON_KEY = "sb_publishable_Pns4_fVr4_4RoIH_gH01vw_bmqORXtu";
 
 const configured = SUPABASE_URL.startsWith("https://") &&
