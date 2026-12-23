@@ -1,49 +1,83 @@
-
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Secure To-Do List</title>
-    <link rel="stylesheet" href="style.css">
-</head><body><div class="container">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A secure personal task manager.">
+  <title>Secure To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div><p class="eyebrow">PERSONAL PRODUCTIVITY</p><h1>My Tasks</h1></div>
+      <button id="logoutBtn" class="button button-light hidden" type="button">Log out</button>
+    </header>
 
-    <h1>My To-Do List</h1>
+    <section id="setupNotice" class="notice hidden" role="status">
+      The app still needs your Supabase project URL and public anon key in <code>app.js</code> before accounts and cloud storage can work.
+    </section>
 
-    <div class="task-input">
-        <input type="text" id="taskInput" placeholder="Enter your task">
+    <section id="authPanel" class="panel auth-panel">
+      <div class="tabs" role="tablist" aria-label="Account options">
+        <button id="loginTab" class="tab active" type="button">Log in</button>
+        <button id="signupTab" class="tab" type="button">Create account</button>
+      </div>
+      <h2 id="authTitle">Welcome back</h2>
+      <p class="muted">Sign in to manage your personal tasks.</p>
+      <form id="authForm">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters">
+        <button id="authSubmit" class="button button-primary full" type="submit">Log in</button>
+      </form>
+      <p id="authMessage" class="message" aria-live="polite"></p>
+    </section>
 
-        <button id="addTaskBtn">Add Task</button>
-    </div>
+    <section id="appPanel" class="hidden">
+      <div class="welcome-row"><div><h2>Stay on top of things.</h2><p class="muted">Plan your day, one task at a time.</p></div><span id="userLabel" class="user-label"></span></div>
+      <div class="stats">
+        <article class="stat"><span>Total tasks</span><strong id="totalCount">0</strong></article>
+        <article class="stat"><span>Pending</span><strong id="pendingCount">0</strong></article>
+        <article class="stat"><span>Completed</span><strong id="completedCount">0</strong></article>
+        <article class="stat"><span>Overdue</span><strong id="overdueCount">0</strong></article>
+      </div>
 
-    <ul id="taskList"></ul>
+      <section class="panel">
+        <h2>Add a task</h2>
+        <form id="taskForm" class="task-form">
+          <div class="field-wide"><label for="taskTitle">Task</label><input id="taskTitle" maxlength="160" required placeholder="What do you need to do?"></div>
+          <div><label for="taskDue">Deadline</label><input id="taskDue" type="date"></div>
+          <div><label for="taskPriority">Priority</label><select id="taskPriority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></div>
+          <button class="button button-primary add-button" type="submit">Add task</button>
+        </form>
+        <p id="taskMessage" class="message" aria-live="polite"></p>
+      </section>
 
-</div>
+      <section class="list-heading"><div><h2>Your task list</h2><p class="muted">Only you can access the tasks in your account.</p></div>
+        <label class="filter-label" for="filterTasks">Show
+          <select id="filterTasks"><option value="all">All tasks</option><option value="pending">Pending</option><option value="completed">Completed</option><option value="overdue">Overdue</option></select>
+        </label>
+      </section>
+      <div id="taskList" class="task-list" aria-live="polite"></div>
+    </section>
+    <footer>Secure To-Do List · ATF Challenge Project</footer>
+  </main>
 
-<script src="script.js"></script>
-
+  <dialog id="editDialog" class="edit-dialog">
+    <form id="editForm" method="dialog">
+      <h2>Edit task</h2>
+      <input id="editId" type="hidden">
+      <label for="editTitle">Task</label><input id="editTitle" maxlength="160" required>
+      <label for="editDue">Deadline</label><input id="editDue" type="date">
+      <label for="editPriority">Priority</label>
+      <select id="editPriority"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+      <div class="dialog-actions"><button class="button button-light" value="cancel">Cancel</button><button id="saveEditBtn" class="button button-primary" value="save">Save changes</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
- <!DOCTYPE html><html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Secure To-Do List</title>
-    <link rel="stylesheet" href="style.css">
-</head><body><div class="container">
-
-    <h1>My To-Do List</h1>
-
-    <div class="task-input">
-        <input type="text" id="taskInput" placeholder="Enter your task">
-
-        <button id="addTaskBtn">Add Task</button>
-    </div>
-
-    <ul id="taskList"></ul>
-
-</div>
-
-<script src="script.js"></script>
-
-</body>
- </html>
