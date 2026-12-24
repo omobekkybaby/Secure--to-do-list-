@@ -130,11 +130,26 @@ function renderTasks() {
     list.appendChild(card);
   }
 }
-
 async function loadTasks() {
-  const {data, error} = await supabaseClient.from("tasks").select("*").order("created_at", {ascending:false});
-  if (error) { message("taskMessage", error.message); return; }
-  tasks = data || []; renderTasks();
+message("taskMessage", "Loading your tasks...");
+
+const { data, error } = await supabaseClient
+.from("tasks")
+.select("*")
+.eq("user_id", currentUser.id)
+.order("created_at", { ascending: false });
+
+if (error) {
+message("taskMessage", "Loading failed: " + error.message);
+console.error("Task loading error:", error);
+return;
+}
+
+tasks = data || [];
+renderTasks();
+
+message("taskMessage", tasks.length + " task(s) loaded.", true);
+}
 }
 async function addTask(event) {
   event.preventDefault();
