@@ -48,6 +48,7 @@ function renderStats() {
 function renderTasks() {
   renderStats();
   const filter = $("filterTasks").value;
+const searchTerm = $("searchTasks").value.trim().toLowerCase();
   const filtered = tasks.filter(t => filter === "all" ||
     (filter === "pending" && !t.completed) ||
     (filter === "completed" && t.completed) ||
