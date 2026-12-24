@@ -118,6 +118,31 @@ async function deleteTask(id) {
   const {error} = await supabaseClient.from("tasks").delete().eq("id", id);
   if (error) { notify("Could not delete task: " + error.message); return; }
   await loadTasks(); notify("Task deleted.");
+}async function clearCompletedTasks() {
+  const completedCount = tasks.filter(t => t.completed).length;
+
+  if (completedCount === 0) {
+    notify("There are no completed tasks to clear.");
+    return;
+  }
+
+  if (!confirm(`Delete all ${completedCount} completed tasks? This cannot be undone.`)) {
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("tasks")
+    .delete()
+    .eq("user_id", currentUser.id)
+    .eq("completed", true);
+
+  if (error) {
+    notify("Could not clear completed tasks: " + error.message);
+    return;
+  }
+
+  await loadTasks();
+  notify("Completed tasks cleared successfully.");
 }
 function openEdit(task) {
   $("editId").value = task.id; $("editTitle").value = task.title;
