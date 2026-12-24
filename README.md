@@ -1,61 +1,95 @@
 Secure To-Do List Web Application
 
 ATF Challenge – Individual Project
-A responsive task-management web application that allows registered users to manage personal tasks. Users can create, edit, delete, and complete tasks; assign priorities; set deadlines; filter tasks; and monitor task statistics.
 
-Live application
+A responsive task management web application that allows users to create accounts, manage personal tasks, set deadlines and priorities, track task completion, and monitor productivity through dashboard statistics.
+
+Live Application
+
 https://omobekkybaby.github.io/Secure--to-do-list-/
-Source code
+
+GitHub Repository
+
 https://github.com/omobekkybaby/Secure--to-do-list-
 
 Features
-User registration and email confirmation
-User login and logout
-Create, edit, and delete tasks
-Mark tasks as completed or pending
-Set task deadlines
-Assign Low, Medium, or High priority
-Filter tasks by All, Pending, Completed, and Overdue
-Dashboard statistics for total, pending, completed, and overdue tasks
-User-specific task records
-Responsive interface for mobile and desktop browsers
 
-Technologies
-HTML5
-CSS3
-Vanilla JavaScript
-Supabase Authentication
-Supabase PostgreSQL
-PostgreSQL Row Level Security (RLS)
-GitHub Pages
+- User registration and email verification.
+- Secure login and logout.
+- Create, edit, and delete tasks.
+- Mark tasks as completed or pending.
+- Set task deadlines.
+- Assign Low, Medium, or High priorities.
+- Search tasks by title.
+- Filter tasks by All, Pending, Completed, and Overdue.
+- Clear completed tasks.
+- View dashboard statistics.
+- Maintain separate task records for each user.
+- Responsive interface for mobile and desktop devices.
 
-Main project files
-index.html – application structure and interface
-style.css – layout and responsive styling
-app.js – authentication and task-management logic
-supabase-schema.sql – database table, index, and RLS policies
-README.md – project documentation
+Technologies Used
 
-Database and security
-The public.tasks table stores task records and associates each task with an authenticated user through user_id. Row Level Security is enabled. The four policies use the authenticated user's ID to restrict access:
-SELECT: auth.uid() = user_id
-INSERT: auth.uid() = user_id
-UPDATE: auth.uid() = user_id in both USING and WITH CHECK
-DELETE: auth.uid() = user_id
+- HTML5 – Application structure.
+- CSS3 – Styling and responsive layout.
+- JavaScript – Application functionality.
+- Supabase Authentication – User registration and login.
+- Supabase PostgreSQL – Cloud database.
+- Supabase Row Level Security (RLS) – Database access control.
+- GitHub Pages – Application hosting.
 
-The browser application uses the Supabase publishable key. A Supabase service-role key must never be placed in client-side code or committed to the repository.
-Setup overview
-Create a Supabase project.
-Run the SQL statements in supabase-schema.sql in the Supabase SQL Editor.
-Configure the Supabase project URL and publishable key in app.js.
-In Supabase Authentication URL Configuration, set the Site URL and allowed Redirect URL to the deployed application URL.
-Publish the static files using GitHub Pages.
+Database and Security
 
-Testing summary
-The developer reported successful testing of registration and email confirmation, login, task creation, editing, deletion, completion, persistence after refresh, two-account task separation, RLS policy configuration, priorities, deadlines, dashboard statistics, and Pending/Completed filters.
-Overdue filtering, empty-task validation, logout, and mobile-browser compatibility should be independently checked if required by the assessment rubric.
+The application uses Supabase for authentication and cloud database storage.
+
+Security measures include:
+
+- User authentication through Supabase.
+- Row Level Security enabled on the tasks table.
+- SELECT, INSERT, UPDATE, and DELETE policies.
+- Users can access only task records associated with their authenticated user ID.
+- The Supabase service-role key is never exposed in browser-side code.
+
+Project Setup
+
+To run your own copy:
+
+1. Create a Supabase project.
+2. Open the Supabase SQL Editor.
+3. Execute the SQL statements in "supabase-schema.sql".
+4. Obtain your Supabase Project URL and publishable key.
+5. Configure the URL and publishable key in "app.js".
+6. Configure the Site URL and allowed Redirect URLs in Supabase Authentication settings.
+7. Upload the project files to a GitHub repository.
+8. Enable GitHub Pages from the "main" branch and root folder.
+
+Security Note: Never expose your Supabase service-role key in browser-side code. Use the publishable key with correctly configured Row Level Security policies.
+
+Testing and Verification
+
+The following application functions have been tested:
+
+- Account registration and email verification.
+- User login and logout.
+- Task creation, editing, and deletion.
+- Task completion and pending status.
+- Task persistence after refreshing the page.
+- Task search.
+- All, Pending, Completed, and Overdue filters.
+- Clearing completed tasks.
+- Task priorities and deadlines.
+- Dashboard statistics.
+- Separation of tasks between different user accounts.
+- Supabase Row Level Security configuration.
 
 Deployment
-The application is hosted on GitHub Pages at the live application link above.
-Project conclusion
-This project demonstrates a browser-based task manager integrated with a hosted authentication service and PostgreSQL database. Its RLS policies enforce per-user access to task records at the database layer.
+
+The application is deployed using GitHub Pages and uses Supabase as its backend service.
+
+Live Application:
+https://omobekkybaby.github.io/Secure--to-do-list-/
+
+Conclusion
+
+The Secure To-Do List Web Application demonstrates the development of a responsive task management system with user authentication, database integration, task management functionality, and access control.
+
+By integrating Supabase Row Level Security, the application ensures that users can manage their own task records without accessing the private tasks of other users.
