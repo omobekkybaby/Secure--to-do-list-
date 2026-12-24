@@ -184,6 +184,8 @@ async function start() {
   $("taskForm").addEventListener("submit", addTask);
   $("filterTasks").addEventListener("change", renderTasks);
   $("logoutBtn").addEventListener("click", signOut);
+$("searchTasks").addEventListener("input", renderTasks);
+$("clearCompletedBtn").addEventListener("click", clearCompletedTasks);
   $("editForm").addEventListener("submit", saveEdit);
   if (!configured || !window.supabase) {
     $("setupNotice").classList.remove("hidden"); showApp(false); return;
