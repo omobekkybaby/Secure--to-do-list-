@@ -25,7 +25,7 @@ function notify(text) {
 function dateIsOverdue(task) {
   return !!task.due_date && task.due_date < new Date().toISOString().slice(0,10) && !task.completed;
 }
-, function showApp(signedIn) {
+function showApp(signedIn) {
   $("authPanel").classList.toggle("hidden", signedIn);
   $("appPanel").classList.toggle("hidden", !signedIn);
   $("logoutBtn").classList.toggle("hidden", !signedIn);
