@@ -47,12 +47,16 @@ function renderStats() {
 }
 function renderTasks() {
   renderStats();
-  const filter = $("filterTasks").value;
-const searchTerm = $("searchTasks").value.trim().toLowerCase();
-  const filtered = tasks.filter(t => filter === "all" ||
-    (filter === "pending" && !t.completed) ||
-    (filter === "completed" && t.completed) ||
-    (filter === "overdue" && dateIsOverdue(t)));
+  const filtered = tasks.filter(t => {
+    const matchesSearch = t.title.toLowerCase().includes(searchTerm);
+
+    const matchesFilter = filter === "all" ||
+      (filter === "pending" && !t.completed) ||
+      (filter === "completed" && t.completed) ||
+      (filter === "overdue" && dateIsOverdue(t));
+
+    return matchesSearch && matchesFilter;
+});
   const list = $("taskList"); list.replaceChildren();
   if (!filtered.length) {
     const empty = document.createElement("div"); empty.className = "empty";
