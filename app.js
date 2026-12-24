@@ -39,14 +39,12 @@ function setAuthMode(mode) {
   $("password").autocomplete = mode === "login" ? "current-password" : "new-password";
   message("authMessage", "");
 }
-function renderStats() {
-  $("totalCount").textContent = tasks.length;
-  $("pendingCount").textContent = tasks.filter(t => !t.completed).length;
-  $("completedCount").textContent = tasks.filter(t => t.completed).length;
-  $("overdueCount").textContent = tasks.filter(dateIsOverdue).length;
-}
 function renderTasks() {
   renderStats();
+
+  const filter = $("filterTasks").value;
+  const searchTerm = $("searchTasks").value.trim().toLowerCase();
+
   const filtered = tasks.filter(t => {
     const matchesSearch = t.title.toLowerCase().includes(searchTerm);
 
@@ -56,41 +54,83 @@ function renderTasks() {
       (filter === "overdue" && dateIsOverdue(t));
 
     return matchesSearch && matchesFilter;
-});
-  const list = $("taskList"); list.replaceChildren();
+  });
+
+  const list = $("taskList");
+  list.replaceChildren();
+
   if (!filtered.length) {
-    const empty = document.createElement("div"); empty.className = "empty";
-    empty.textContent = "No tasks in this view. Add a task to get started."; list.appendChild(empty); return;
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "No tasks in this view. Add a task to get started.";
+    list.appendChild(empty);
+    return;
   }
+
   filtered.sort((a,b) => Number(a.completed)-Number(b.completed) ||
     ({high:0,medium:1,low:2}[a.priority]-{high:0,medium:1,low:2}[b.priority]) ||
     (a.due_date || "9999").localeCompare(b.due_date || "9999"));
+
   for (const task of filtered) {
-    const card = document.createElement("article"); card.className = "task-card";
-    const check = document.createElement("input"); check.type = "checkbox"; check.className = "task-check";
-    check.checked = task.completed; check.setAttribute("aria-label", "Mark task complete");
+    const card = document.createElement("article");
+    card.className = "task-card";
+
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.className = "task-check";
+    check.checked = task.completed;
+    check.setAttribute("aria-label", "Mark task complete");
     check.addEventListener("change", () => updateTask(task.id, {completed: check.checked}));
+
     const content = document.createElement("div");
-    const title = document.createElement("div"); title.className = "task-title" + (task.completed ? " done" : "");
+    const title = document.createElement("div");
+    title.className = "task-title" + (task.completed ? " done" : "");
     title.textContent = task.title;
-    const meta = document.createElement("div"); meta.className = "task-meta";
-    const priority = document.createElement("span"); priority.className = "badge " + task.priority; priority.textContent = task.priority + " priority";
+
+    const meta = document.createElement("div");
+    meta.className = "task-meta";
+
+    const priority = document.createElement("span");
+    priority.className = "badge " + task.priority;
+    priority.textContent = task.priority + " priority";
     meta.appendChild(priority);
+
     if (task.due_date) {
-      const due = document.createElement("span"); due.textContent = "Due: " + task.due_date;
+      const due = document.createElement("span");
+      due.textContent = "Due: " + task.due_date;
       if (dateIsOverdue(task)) due.className = "overdue-text";
       meta.appendChild(due);
     }
-    if (task.completed) { const done = document.createElement("span"); done.textContent = "Completed"; meta.appendChild(done); }
+
+    if (task.completed) {
+      const done = document.createElement("span");
+      done.textContent = "Completed";
+      meta.appendChild(done);
+    }
+
     content.append(title, meta);
-    const actions = document.createElement("div"); actions.className = "actions";
-    const edit = document.createElement("button"); edit.className = "small-btn"; edit.type = "button"; edit.textContent = "Edit";
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const edit = document.createElement("button");
+    edit.className = "small-btn";
+    edit.type = "button";
+    edit.textContent = "Edit";
     edit.addEventListener("click", () => openEdit(task));
-    const del = document.createElement("button"); del.className = "small-btn delete-btn"; del.type = "button"; del.textContent = "Delete";
+
+    const del = document.createElement("button");
+    del.className = "small-btn delete-btn";
+    del.type = "button";
+    del.textContent = "Delete";
     del.addEventListener("click", () => deleteTask(task.id));
-    actions.append(edit, del); card.append(check, content, actions); list.appendChild(card);
+
+    actions.append(edit, del);
+    card.append(check, content, actions);
+    list.appendChild(card);
   }
 }
+
 async function loadTasks() {
   const {data, error} = await supabaseClient.from("tasks").select("*").order("created_at", {ascending:false});
   if (error) { message("taskMessage", error.message); return; }
